@@ -52,3 +52,10 @@ test("the login page shows its photo before sign-in", async ({ page, request }) 
   await expect(img).toBeVisible();
   expect(await img.evaluate((e) => e.complete && e.naturalWidth > 0)).toBe(true);
 });
+
+test("signing out stays on the same site address", async ({ request }) => {
+  const r = await request.get("/api/logout", { maxRedirects: 0 });
+  expect(r.status()).toBe(303);
+  expect(r.headers()["location"]).toBe("/login");
+  expect(r.headers()["set-cookie"]).toContain("Max-Age=0");
+});
