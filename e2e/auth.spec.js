@@ -42,3 +42,13 @@ test("signing in shows a time-based greeting, and signing out ends the session",
   await page.goto("/");
   await expect(page).toHaveURL(/\/login$/);
 });
+
+test("the login page shows its photo before sign-in", async ({ page, request }) => {
+  const r = await request.get("/login-temecula.jpg");
+  expect(r.status()).toBe(200);
+  expect(r.headers()["content-type"]).toContain("image/jpeg");
+  await page.goto("/login");
+  const img = page.locator("img.lg-img");
+  await expect(img).toBeVisible();
+  expect(await img.evaluate((e) => e.complete && e.naturalWidth > 0)).toBe(true);
+});
