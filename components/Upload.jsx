@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Sidebar from "./Sidebar";
 import Info from "./Info";
 import { parseCsv } from "../lib/csv";
+import { cleanName } from "../lib/names";
 import { clearData, getTxText } from "./dataCache";
 
 const CATS = ["Card purchases", "Whatnot payout", "Contract labor (shipping)", "Shipping & supplies", "Grading fees", "Software", "Storage rent", "Meals", "Car & fuel", "Other income", "Personal / owner draw", "Owner contribution"];
@@ -109,10 +110,10 @@ export default function Upload() {
               {review.map((t) => (
                 <div key={t.id} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10, padding: "12px 4px", borderBottom: "1px solid rgba(22,20,58,.06)", opacity: t.done ? 0.55 : 1, transition: "opacity .3s" }}>
                   <span style={{ width: 92, flex: "none", fontSize: 13, color: "#54567a" }}>{new Date(t.date + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
-                  <span style={{ flex: "1 1 220px", minWidth: 0, fontSize: 14, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={t.description}>{t.description}</span>
+                  <span style={{ flex: "1 1 220px", minWidth: 0, fontSize: 14, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={t.description}>{cleanName(t.description)}</span>
                   <span style={{ width: 96, textAlign: "right", fontWeight: 700, color: t.amount > 0 ? "#137a4b" : "#16143a" }}>{usd(t.amount)}</span>
                   {t.done ? <span style={{ fontSize: 13, fontWeight: 600, color: "#137a4b" }}>✓ {t.done}</span> : (
-                    <select aria-label={"Category for " + t.description} disabled={t.saving} defaultValue="" onChange={(e) => e.target.value && setCat(t.id, e.target.value)}
+                    <select aria-label={"Category for " + cleanName(t.description)} disabled={t.saving} defaultValue="" onChange={(e) => e.target.value && setCat(t.id, e.target.value)}
                       style={{ fontFamily: "inherit", fontSize: 14, padding: "8px 10px", borderRadius: 10, border: "1px solid rgba(82,72,221,.3)", background: "#fff", color: "#16143a" }}>
                       <option value="" disabled>Choose a category…</option>
                       {CATS.map((c) => <option key={c} value={c}>{c === "Personal / owner draw" ? "Personal (not a business cost)" : c}</option>)}

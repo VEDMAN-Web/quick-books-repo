@@ -5,6 +5,7 @@ import Sidebar from "./Sidebar";
 import Info from "./Info";
 import Skeleton from "./Skeleton";
 import { parseCsv } from "../lib/csv";
+import { cleanName } from "../lib/names";
 import { clearData, getTxText } from "./dataCache";
 
 // Spending groups shown to Andrew, built from the bookkeeping category of each payment.
@@ -245,9 +246,9 @@ export default function Spending() {
             {other.length === 0 ? <div style={{ marginTop: 12, fontSize: 14, color: "#137a4b", fontWeight: 600 }}>✓ Nothing to sort right now.</div> : other.map((t) => (
               <div key={t.id} className="sp-fix">
                 <span style={{ color: "#54567a" }}>{day(t.date)}</span>
-                <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{t.description}</span>
+                <span style={{ minWidth: 0, overflowWrap: "anywhere", fontWeight: 600 }} title={t.description}>{cleanName(t.description)}</span>
                 <span style={{ fontWeight: 600 }}>{usd(t.amount)}</span>
-                <select className="sp-sel" aria-label={"Category for " + t.description} disabled={!!saving[t.id]} defaultValue="" onChange={(e) => e.target.value && sort(t, e.target.value)}>
+                <select className="sp-sel" aria-label={"Category for " + cleanName(t.description)} disabled={!!saving[t.id]} defaultValue="" onChange={(e) => e.target.value && sort(t, e.target.value)}>
                   <option value="" disabled>{saving[t.id] ? "Saving…" : "Choose a category"}</option>
                   {PICK.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                 </select>
