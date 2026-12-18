@@ -9,13 +9,14 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseCsv, toCsv } from "../lib/csv.js";
+import { loadRules, categorize } from "../lib/rules.js";
 
 const file = process.argv[2];
 if (!file) { console.error("Usage: node scripts/add-transactions.mjs <bank-export.csv>"); process.exit(1); }
 
 const dataDir = path.join(process.cwd(), "data");
 const booksPath = path.join(dataDir, "transactions.csv");
-const rules = JSON.parse(readFileSync(path.join(dataDir, "rules.json"), "utf8")).map((r) => ({ ...r, re: new RegExp(r.match, "i") }));
+const rules = loadRules(dataDir);
 const books = parseCsv(readFileSync(booksPath, "utf8"));
 
 // The bank file can have summary lines above the real header.
@@ -47,16 +48,7 @@ for (const r of raw) {
   const k = key(date, amount, description);
   if (have.get(k)) { have.set(k, have.get(k) - 1); continue; }
 
-  const money = amount >= 0 ? "in" : "out";
-  let payee = description.slice(0, 40), category = "Needs review";
-  for (const rule of rules) {
-    if (rule.money && rule.money !== money) continue;
-    const m = rule.re.exec(description);
-    if (!m) continue;
-    payee = rule.payee.replace(/\$(\d)/g, (_, n) => (m[n] || "").trim().replace(/\b\w+/g, (w) => /^(LLC|LA|USA|II|III)$/i.test(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1).toLowerCase()));
-    category = rule.category;
-    break;
-  }
+  const { payee, category } = categorize(rules, description, amount);
   added.push({ id: nextId++, date, payee, description, amount: String(Number(amount.toFixed(2))), category });
 }
 
