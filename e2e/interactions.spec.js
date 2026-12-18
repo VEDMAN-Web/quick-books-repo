@@ -87,13 +87,14 @@ test("Needs review rows are flagged", async ({ page }) => {
   await expect(page.locator("tbody tr").first()).toContainText("Needs review");
 });
 
-test("cards and sections get a soft shadow on hover but don't jump up", async ({ page }) => {
+test("each card gets its own soft shadow on hover, the row around it doesn't, and nothing jumps", async ({ page }) => {
   await page.goto("/");
   await ready(page);
-  for (const el of [page.locator("main section").first(), page.locator("button.card").first()]) {
-    await el.hover();
-    await page.waitForTimeout(400);
-    expect(await el.evaluate((e) => getComputedStyle(e).transform)).toBe("none");
-    expect(await el.evaluate((e) => getComputedStyle(e).boxShadow)).toContain("-26px");
-  }
+  const card = page.locator("button.card").first();
+  const row = page.locator('[aria-label="Key numbers"]');
+  await card.hover();
+  await page.waitForTimeout(400);
+  expect(await card.evaluate((e) => getComputedStyle(e).transform)).toBe("none");
+  expect(await card.evaluate((e) => getComputedStyle(e).boxShadow)).toContain("-26px");
+  expect(await row.evaluate((e) => getComputedStyle(e).boxShadow)).not.toContain("-26px");
 });
