@@ -4,14 +4,16 @@ html, body { margin: 0; padding: 0; background: #f8f7ff; }
 /* Desktop is shown at 85% size so more fits on screen. Phones stay at full size. */
 @media (min-width: 761px) { html { --z: 0.85; zoom: 0.85; } }
 
-/* Shared motion and glass touches */
-@keyframes mriPop { from { opacity: 0; transform: translateY(6px) scale(.98); } }
-@keyframes mriFade { from { opacity: 0; transform: translateY(8px); } }
-main { animation: mriFade .45s cubic-bezier(.2,.75,.2,1) both; }
-main section, main [role="button"][aria-label$="Open details"] { transition: transform .25s cubic-bezier(.2,.75,.2,1), box-shadow .25s; }
+/* Motion is kept calm: one short fade when a page opens, nothing lifts on hover. */
+@keyframes mriPop { from { opacity: 0; } }
+@keyframes mriFade { from { opacity: 0; } }
+main { animation: mriFade .2s ease-out both; }
+.rise, .up-rise, .swap, .sb, .drawer, .t tbody tr { animation: mriFade .2s ease-out both !important; animation-delay: 0s !important; }
+.glass:hover, .card:hover, .item:hover, main section:hover { transform: none !important; }
+.bar, .seg { animation-duration: .35s !important; animation-timing-function: ease-out !important; animation-delay: 0s !important; }
+.line { animation-duration: .5s !important; }
 @media (hover: hover) {
-  main section:hover { transform: translateY(-2px); box-shadow: 0 22px 44px -26px rgba(74,64,210,.55) !important; }
-  .mri-info span[role="button"]:hover { transform: scale(1.15); background: rgba(110,100,242,.22); }
+  .mri-info span[role="button"]:hover { background: rgba(110,100,242,.22); }
 }
 main section { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 @media (prefers-reduced-motion: reduce) {

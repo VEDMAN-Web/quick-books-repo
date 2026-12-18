@@ -31,6 +31,7 @@ export const PAGES = [
   ["Overview", "/"],
   ["Profit & Loss", "/profit-loss"],
   ["Transactions", "/transactions"],
+  ["Spending analyzer", "/spending"],
   ["Taxes", "/taxes"],
   ["Reports & files", "/reports"],
   ["Upload statements", "/upload"],

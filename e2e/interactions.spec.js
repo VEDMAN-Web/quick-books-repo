@@ -40,6 +40,7 @@ test("(i) help opens on hover and on click, and Esc closes it", async ({ page })
   await expect(page.getByRole("tooltip")).toHaveCount(0);
   await btn.click();
   await expect(page.getByRole("tooltip")).toBeVisible();
+  await expect(page.getByRole("tooltip")).toHaveCSS("text-align", "justify");
   const text = await page.getByRole("tooltip").innerText();
   expect(text.length).toBeGreaterThan(20);
   await page.mouse.click(5, 5);
@@ -84,4 +85,14 @@ test("Needs review rows are flagged", async ({ page }) => {
   await ready(page);
   await page.getByPlaceholder("Search payee or description").fill("mystery");
   await expect(page.locator("tbody tr").first()).toContainText("Needs review");
+});
+
+test("cards and sections don't jump up on hover", async ({ page }) => {
+  await page.goto("/");
+  await ready(page);
+  for (const el of [page.locator("main section").first(), page.locator("button.card").first()]) {
+    await el.hover();
+    await page.waitForTimeout(400);
+    expect(await el.evaluate((e) => getComputedStyle(e).transform)).toBe("none");
+  }
 });
