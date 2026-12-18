@@ -13,7 +13,7 @@ class Login extends React.Component {
       this.setState({ busy: true, error: '' });
       try {
         const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: f.get('email'), password: f.get('password'), remember: f.get('remember') === 'on' }) });
-        if (r.ok) { window.location.href = '/'; return; }
+        if (r.ok) { try { sessionStorage.removeItem('mri_tour_session'); } catch {} window.location.href = '/'; return; }
         const d = await r.json().catch(() => ({}));
         this.setState({ busy: false, error: d.error || 'Sign in failed. Please try again.' });
       } catch (err) { this.setState({ busy: false, error: 'Could not reach the server. Please try again.' }); }
