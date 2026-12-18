@@ -12,7 +12,9 @@ main { animation: mriFade .2s ease-out both; }
 .glass:hover, .card:hover, .item:hover, main section:hover { transform: none !important; }
 .bar, .seg { animation-duration: .35s !important; animation-timing-function: ease-out !important; animation-delay: 0s !important; }
 .line { animation-duration: .5s !important; }
+main section, .glass, .card { transition: box-shadow .25s ease; }
 @media (hover: hover) {
+  main section:hover, .glass:hover, .card:hover { box-shadow: 0 22px 44px -26px rgba(74,64,210,.55) !important; }
   .mri-info span[role="button"]:hover { background: rgba(110,100,242,.22); }
 }
 main section { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
