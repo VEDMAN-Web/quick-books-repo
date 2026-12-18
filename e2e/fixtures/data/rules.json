@@ -1,0 +1,6 @@
+[
+ {"match": "STARBUCKS", "payee": "Starbucks", "category": "Meals", "money": "out"},
+ {"match": "WHATNOT", "payee": "Whatnot payout", "category": "Whatnot payout", "money": "in"},
+ {"match": "CARD SHOP CO", "payee": "Card Shop Co", "category": "Card purchases", "money": "out"},
+ {"match": "USPS", "payee": "USPS", "category": "Shipping & supplies", "money": "out"}
+]

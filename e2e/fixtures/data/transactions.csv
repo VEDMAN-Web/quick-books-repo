@@ -1,0 +1,47 @@
+id,date,payee,description,amount,category
+1,2026-01-02,Owner,Online transfer from savings owner,5000.00,Owner contribution
+2,2026-01-05,Whatnot payout,WHATNOT PAYOUT DES:PAYOUT,2577.20,Whatnot payout
+3,2026-01-06,Card Shop Co,CARD SHOP CO PURCHASE,-1156.44,Card purchases
+10,2026-01-08,Starbucks,STARBUCKS STORE 123,-12.45,Meals
+11,2026-01-09,USPS,USPS PO 0555 SUPPLIES,-84.10,Shipping & supplies
+12,2026-01-10,Shell,SHELL OIL 5741,-61.30,Car & fuel
+4,2026-01-12,Whatnot payout,WHATNOT PAYOUT DES:PAYOUT,3362.24,Whatnot payout
+5,2026-01-13,Card Shop Co,CARD SHOP CO PURCHASE,-1023.14,Card purchases
+13,2026-01-15,Storage Plus,STORAGE PLUS RENT,-150.00,Storage rent
+14,2026-01-16,Packer Pat,Zelle payment to Packer Pat Conf# abc,-400.00,Contract labor (shipping)
+6,2026-01-19,Whatnot payout,WHATNOT PAYOUT DES:PAYOUT,3086.12,Whatnot payout
+7,2026-01-20,Card Shop Co,CARD SHOP CO PURCHASE,-1521.67,Card purchases
+15,2026-01-20,Owner,Online transfer to checking owner,-1000.00,Personal / owner draw
+8,2026-01-26,Whatnot payout,WHATNOT PAYOUT DES:PAYOUT,1939.20,Whatnot payout
+9,2026-01-27,Card Shop Co,CARD SHOP CO PURCHASE,-1762.64,Card purchases
+16,2026-02-05,Whatnot payout,WHATNOT PAYOUT DES:PAYOUT,1889.99,Whatnot payout
+17,2026-02-06,Card Shop Co,CARD SHOP CO PURCHASE,-1637.20,Card purchases
+24,2026-02-08,Starbucks,STARBUCKS STORE 123,-12.45,Meals
+25,2026-02-09,USPS,USPS PO 0555 SUPPLIES,-84.10,Shipping & supplies
+26,2026-02-10,Shell,SHELL OIL 5741,-61.30,Car & fuel
+44,2026-02-11,PSA,PSA GRADING ORDER,-325.00,Grading fees
+18,2026-02-12,Whatnot payout,WHATNOT PAYOUT DES:PAYOUT,1967.65,Whatnot payout
+19,2026-02-13,Card Shop Co,CARD SHOP CO PURCHASE,-1054.21,Card purchases
+27,2026-02-15,Storage Plus,STORAGE PLUS RENT,-150.00,Storage rent
+28,2026-02-16,Packer Pat,Zelle payment to Packer Pat Conf# abc,-400.00,Contract labor (shipping)
+20,2026-02-19,Whatnot payout,WHATNOT PAYOUT DES:PAYOUT,2818.85,Whatnot payout
+21,2026-02-20,Card Shop Co,CARD SHOP CO PURCHASE,-2305.65,Card purchases
+29,2026-02-20,Owner,Online transfer to checking owner,-1000.00,Personal / owner draw
+22,2026-02-26,Whatnot payout,WHATNOT PAYOUT DES:PAYOUT,2097.12,Whatnot payout
+23,2026-02-27,Card Shop Co,CARD SHOP CO PURCHASE,-1279.51,Card purchases
+45,2026-03-03,Canva,CANVA SUBSCRIPTION,-14.99,Software
+30,2026-03-05,Whatnot payout,WHATNOT PAYOUT DES:PAYOUT,3305.84,Whatnot payout
+31,2026-03-06,Card Shop Co,CARD SHOP CO PURCHASE,-2511.11,Card purchases
+38,2026-03-08,Starbucks,STARBUCKS STORE 123,-12.45,Meals
+39,2026-03-09,USPS,USPS PO 0555 SUPPLIES,-84.10,Shipping & supplies
+40,2026-03-10,Shell,SHELL OIL 5741,-61.30,Car & fuel
+32,2026-03-12,Whatnot payout,WHATNOT PAYOUT DES:PAYOUT,3185.05,Whatnot payout
+33,2026-03-13,Card Shop Co,CARD SHOP CO PURCHASE,-1574.36,Card purchases
+41,2026-03-15,Storage Plus,STORAGE PLUS RENT,-150.00,Storage rent
+42,2026-03-16,Packer Pat,Zelle payment to Packer Pat Conf# abc,-400.00,Contract labor (shipping)
+34,2026-03-19,Whatnot payout,WHATNOT PAYOUT DES:PAYOUT,4143.01,Whatnot payout
+35,2026-03-20,Card Shop Co,CARD SHOP CO PURCHASE,-979.19,Card purchases
+43,2026-03-20,Owner,Online transfer to checking owner,-1000.00,Personal / owner draw
+36,2026-03-26,Whatnot payout,WHATNOT PAYOUT DES:PAYOUT,3860.32,Whatnot payout
+37,2026-03-27,Card Shop Co,CARD SHOP CO PURCHASE,-1392.34,Card purchases
+46,2026-03-28,Mystery Vendor,MYSTERY VENDOR 999,-42.00,Needs review

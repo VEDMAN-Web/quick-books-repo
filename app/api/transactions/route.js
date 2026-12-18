@@ -3,7 +3,7 @@ import path from "node:path";
 
 // Only reached by signed-in users: the proxy blocks everyone else.
 export async function GET(request) {
-  const csv = await readFile(path.join(process.cwd(), "data", "transactions.csv"), "utf8");
+  const csv = await readFile(path.join(process.env.DATA_DIR || path.join(process.cwd(), "data"), "transactions.csv"), "utf8");
   const download = new URL(request.url).searchParams.get("download");
   return new Response(csv, {
     headers: {
@@ -16,10 +16,9 @@ export async function GET(request) {
 
 // Change one transaction's category (for rows marked "Needs review").
 export async function PATCH(request) {
-  const { backup, setCategory } = await import("@/lib/ledger");
+  const { setCategory } = await import("@/lib/ledger");
   try {
     const { id, category } = await request.json();
-    backup(`Category change on transaction ${id}`);
     const t = setCategory(id, category);
     return Response.json({ ok: true, id: t.id, category: t.category });
   } catch (e) {

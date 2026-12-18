@@ -46,3 +46,7 @@ data/*.json
 !data/*.example.*
 data/backups/
 data/uploads/
+e2e/.tmp-data/
+e2e/.auth/
+e2e/.report/
+e2e/.results/

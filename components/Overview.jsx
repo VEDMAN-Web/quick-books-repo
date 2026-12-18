@@ -11,8 +11,10 @@ class Overview extends React.Component {
   componentDidMount() {
     this.run();
     getTxText().then((t) => this.setState({ tx: this.parse(t) })).catch(() => {});
+    this.esc = (e) => { if (e.key === "Escape" && this.state.pop) this.setState({ pop: null }); };
+    document.addEventListener("keydown", this.esc);
   }
-  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); document.removeEventListener("keydown", this.esc); }
   run() {
     cancelAnimationFrame(this.raf);
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ t: 1 }); return; }
