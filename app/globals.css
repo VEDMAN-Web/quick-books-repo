@@ -1,2 +1,5 @@
 html, body { margin: 0; padding: 0; background: #f8f7ff; }
 * { -webkit-tap-highlight-color: transparent; }
+
+/* Desktop is shown at 85% size so more fits on screen. Phones stay at full size. */
+@media (min-width: 761px) { html { --z: 0.85; zoom: 0.85; } }
