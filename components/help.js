@@ -1,5 +1,12 @@
 // Plain-English help shown by the (i) buttons. Keyed by the title or label they sit next to.
 export const HELP = {
+  // Spending analyzer
+  "Spending analyzer": "Shows where the money went: how much was spent on cards, food, shipping, car, personal and more. Pick a month or see all months together.",
+  "Total spent": "Every payment out of the business bank account in this period. Money you added yourself is not counted.",
+  "Biggest spend": "The category that took the most money in this period, and its share of all spending.",
+  "Not sorted yet": "Payments we couldn't match to a category from the bank statement. They sit in Other until you choose a category for them.",
+  "Spending by category": "Each bar is one category's share of your spending. Tap a category to see the top places and the payments in it.",
+  "Sort your Other payments": "Choose what each payment was for. It moves to that category right away and every page updates.",
   // Overview
   "View by": "Year shows all of 2026. Month shows one month. Day shows each day's money in and out for the month you pick.",
   "Sales": "What buyers paid you on Whatnot, including tips, before Whatnot takes its fees.",

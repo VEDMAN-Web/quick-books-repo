@@ -19,7 +19,7 @@ class Overview extends React.Component {
     cancelAnimationFrame(this.raf);
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ t: 1 }); return; }
     const t0 = performance.now();
-    const step = (now) => { const p = Math.min(1, (now - t0) / 900); this.setState({ t: 1 - Math.pow(1 - p, 3) }); if (p < 1) this.raf = requestAnimationFrame(step); };
+    const step = (now) => { const p = Math.min(1, (now - t0) / 450); this.setState({ t: 1 - Math.pow(1 - p, 3) }); if (p < 1) this.raf = requestAnimationFrame(step); };
     this.raf = requestAnimationFrame(step);
   }
   parse(text) {
