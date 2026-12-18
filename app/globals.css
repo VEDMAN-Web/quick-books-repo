@@ -21,3 +21,13 @@ main section { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* "Download PDF" prints the page: only the report itself, on white, at full size. */
+@media print {
+  html { zoom: 1 !important; }
+  body { background: #fff !important; }
+  .sb, [data-noprint], nav, .mri-info, [role="dialog"] { display: none !important; }
+  main { flex: 1 1 100% !important; max-width: 100% !important; }
+  main section, .glass, .card { box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; break-inside: avoid; }
+  * { animation: none !important; transition: none !important; }
+}

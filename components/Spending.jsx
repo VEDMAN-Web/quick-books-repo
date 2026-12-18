@@ -131,7 +131,7 @@ export default function Spending() {
           <section aria-label="Spending totals" className="sp-tiles">
             {[
               { k: "Total spent", v: usd0(total), sub: `${spent.length.toLocaleString("en-US")} payments · ${period === "all" ? "all months" : monthName(period)}` },
-              { k: "Average per month", v: usd0(avg), sub: `over ${months.length} month${months.length === 1 ? "" : "s"}` },
+              { k: "Average per month", v: usd0(avg), sub: months.length ? `over ${months.length} month${months.length === 1 ? "" : "s"} (${monthShort(months[0])}–${monthShort(months[months.length - 1])})` : "" },
               { k: "Biggest spend", v: rows[0] && rows[0].key !== OTHER.key ? rows[0].label : "—", sub: rows[0] ? `${usd0(rows[0].sum)} · ${pctTxt(rows[0].pct)} of spending` : "" },
               { k: "Not sorted yet", v: usd0(otherSum), sub: other.length ? `${other.length} payment${other.length === 1 ? "" : "s"} in Other` : "Everything has a category", warn: other.length > 0, href: other.length ? "#sort" : null },
             ].map((c) => (
