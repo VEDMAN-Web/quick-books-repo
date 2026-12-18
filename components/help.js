@@ -5,6 +5,10 @@ export const HELP = {
   "Total spent": "Every payment out of the business bank account in this period. Money you added yourself is not counted.",
   "Biggest spend": "The category that took the most money in this period, and its share of all spending.",
   "Not sorted yet": "Payments we couldn't match to a category from the bank statement. They sit in Other until you choose a category for them.",
+  "Average per month": "Total spending divided by the number of months with spending, for the view you picked.",
+  "Where the money went": "Each colour is one category's share of the spending. Tap a slice or a name to see the places and biggest payments inside it.",
+  "Month by month": "Each bar is one month of spending, split by category. The category you picked is in colour. Tap a month to see just that month.",
+  "Category details": "The places you paid most in this category, and its biggest single payments.",
   "Spending by category": "Each bar is one category's share of your spending. Tap a category to see the top places and the payments in it.",
   "Sort your Other payments": "Choose what each payment was for. It moves to that category right away and every page updates.",
   // Overview
