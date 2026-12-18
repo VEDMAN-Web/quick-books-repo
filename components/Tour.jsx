@@ -3,6 +3,10 @@ import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 
 // First-visit guided tour: highlights one part of the screen at a time.
 const KEY = "mri_tour_v2";
+// Until this time (20 Dec 2026, 00:16 India time) the tour shows on every visit and after every sign-in,
+// once per browser session. After it, it shows only the first time, as before.
+const ALWAYS_UNTIL = Date.parse("2026-12-19T18:46:00Z");
+const SESSION_KEY = "mri_tour_session";
 const viewBy = () => Array.from(document.querySelectorAll("section")).find((s) => s.textContent.trim().startsWith("View by"));
 const STEPS = [
   { find: () => document.querySelector("h1 .mri-info"), title: "Welcome to your dashboard", text: "This is your business at a glance. Whenever you see an (i), tap it for a plain-English explanation." },
@@ -20,7 +24,10 @@ export default function Tour() {
 
   useEffect(() => {
     let seen = true;
-    try { seen = localStorage.getItem(KEY) === "done"; } catch {}
+    try {
+      seen = localStorage.getItem(KEY) === "done";
+      if (Date.now() < ALWAYS_UNTIL && sessionStorage.getItem(SESSION_KEY) !== "done") seen = false;
+    } catch {}
     const go = () => setTimeout(() => setI(0), 900);
     if (!seen || new URLSearchParams(location.search).get("tour") === "1") go();
     const again = () => setI(0);
@@ -48,7 +55,7 @@ export default function Tour() {
     return () => { clearInterval(t); window.removeEventListener("resize", measure); };
   }, [i, measure]);
 
-  const finish = useCallback(() => { try { localStorage.setItem(KEY, "done"); } catch {} setI(-1); setBox(null); }, []);
+  const finish = useCallback(() => { try { localStorage.setItem(KEY, "done"); sessionStorage.setItem(SESSION_KEY, "done"); } catch {} setI(-1); setBox(null); }, []);
   const next = useCallback(() => (i >= STEPS.length - 1 ? finish() : setI(i + 1)), [i, finish]);
   const back = useCallback(() => setI(Math.max(0, i - 1)), [i]);
 

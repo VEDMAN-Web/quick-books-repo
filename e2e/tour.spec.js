@@ -32,3 +32,19 @@ test("Skip closes the tour, and Upload can start it again", async ({ page }) => 
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
+
+test("until 20 Dec 2026 the tour comes back after every sign-in", async ({ page }) => {
+  test.skip(Date.now() >= Date.parse("2026-12-19T18:46:00Z"), "the always-show window has ended");
+  await page.goto("/");
+  await ready(page);
+  await page.getByRole("button", { name: "Skip" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.goto("/login");
+  await page.evaluate(() => fetch("/api/logout"));
+  await page.goto("/login");
+  await page.fill('input[name="email"]', process.env.E2E_EMAIL);
+  await page.fill('input[name="password"]', process.env.E2E_PASSWORD);
+  await page.click('button[type="submit"]');
+  await page.waitForURL("/");
+  await expect(page.getByRole("dialog")).toBeVisible({ timeout: 5000 });
+});
