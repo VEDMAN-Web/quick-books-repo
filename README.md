@@ -10,10 +10,28 @@ Next.js (Node.js) app: Overview, Profit & Loss, Transactions, Taxes, Reports & f
    - `ADMIN_EMAIL`: the client's sign-in email
    - `ADMIN_PASSWORD_HASH`: make it with `node scripts/hash-password.mjs "the-password"`
    - `SESSION_SECRET`: 32+ random characters (`openssl rand -hex 32`)
-3. Put the transactions file at `data/transactions.csv` (columns: id,date,payee,description,amount,category).
+3. Put the data files in `data/` (they are kept out of git):
+   - `transactions.csv`: bank transactions (id,date,payee,description,amount,category)
+   - `whatnot.csv`: one row per month from the Whatnot statement (see "Monthly update")
+   - `rules.json`: payee rules (start from `rules.example.json`)
 4. `npm run build` then `npm start` (port 3000, or set `PORT`).
 
 Every page and `/api/transactions` need a signed-in session. Data never sits in `public/`.
+
+## Monthly update
+
+Every screen works out its numbers from the files in `data/`, so a new month needs no code change.
+
+1. Download the month's Bank of America statement as CSV and run
+   `node scripts/add-transactions.mjs path/to/statement.csv`.
+   It skips rows already in the books, sorts new rows with `data/rules.json`,
+   and lists any it could not sort as "Needs review".
+2. Open `data/transactions.csv` and give each "Needs review" row a category.
+   For a payee that will come back, add a rule to `data/rules.json` instead.
+3. Add one line to `data/whatnot.csv` with the month's figures from the Whatnot statement
+   (month,sales,tips,other_credits,commission,processing,boost,shipping,surcharges,refunds,other_adjustments,payouts).
+   The month appears in Profit & Loss, Reports and Overview once this line is there.
+4. Restart is not needed; refresh the dashboard.
 
 ## Not wired yet
 

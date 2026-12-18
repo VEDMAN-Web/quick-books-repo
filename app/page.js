@@ -1,12 +1,13 @@
 export const metadata = { title: "Overview · Mirandy Rose Insights" };
 
 import ClientOnly from "@/components/ClientOnly";
+import WithBooks from "@/components/WithBooks";
 import Overview from "@/components/Overview";
 
 export default function Page() {
   return (
     <ClientOnly>
-      <Overview />
+      <WithBooks screen={Overview} />
     </ClientOnly>
   );
 }
