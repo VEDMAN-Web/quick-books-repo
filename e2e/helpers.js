@@ -11,7 +11,7 @@ export function watchErrors(page) {
 
 // Mark the first-login tour as seen, so it doesn't cover the page.
 export async function skipTour(page) {
-  await page.addInitScript(() => { try { localStorage.setItem("mri_tour_v1", "done"); } catch {} });
+  await page.addInitScript(() => { try { localStorage.setItem("mri_tour_v2", "done"); } catch {} });
 }
 
 // Wait until a page has its numbers (the loading shimmer is gone).

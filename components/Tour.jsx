@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 
 // First-visit guided tour: highlights one part of the screen at a time.
-const KEY = "mri_tour_v1";
+const KEY = "mri_tour_v2";
 const viewBy = () => Array.from(document.querySelectorAll("section")).find((s) => s.textContent.trim().startsWith("View by"));
 const STEPS = [
   { find: () => document.querySelector("h1 .mri-info"), title: "Welcome to your dashboard", text: "This is your business at a glance. Whenever you see an (i), tap it for a plain-English explanation." },

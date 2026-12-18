@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { COOKIE, readSession } from "@/lib/session";
 
-const OPEN = new Set(["/login", "/api/login"]);
+const OPEN = new Set(["/login", "/api/login", "/login-temecula.jpg"]);
 
 export async function proxy(request) {
   const { pathname } = request.nextUrl;
