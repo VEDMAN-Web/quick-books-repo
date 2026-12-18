@@ -13,3 +13,16 @@ export async function GET(request) {
     },
   });
 }
+
+// Change one transaction's category (for rows marked "Needs review").
+export async function PATCH(request) {
+  const { backup, setCategory } = await import("@/lib/ledger");
+  try {
+    const { id, category } = await request.json();
+    backup(`Category change on transaction ${id}`);
+    const t = setCategory(id, category);
+    return Response.json({ ok: true, id: t.id, category: t.category });
+  } catch (e) {
+    return Response.json({ ok: false, message: e.message }, { status: 400 });
+  }
+}

@@ -1,0 +1,50 @@
+// Plain-English help shown by the (i) buttons. Keyed by the title or label they sit next to.
+export const HELP = {
+  // Overview
+  "View by": "Year shows all of 2026. Month shows one month. Day shows each day's money in and out for the month you pick.",
+  "Sales": "What buyers paid you on Whatnot, including tips, before Whatnot takes its fees.",
+  "Net profit": "What the business kept: sales minus Whatnot fees, cards you bought and other business costs. Money you took out for yourself is not a cost, so it doesn't lower this.",
+  "Profit margin": "Out of every $100 sold, how many dollars you kept as profit.",
+  "Cash in bank": "The balance of your Bank of America business account at the end of the month.",
+  "Money in": "Everything paid into the bank account on this day, mostly Whatnot payouts.",
+  "Money out": "Everything paid out of the bank account on this day: cards, costs and personal spending.",
+  "Transactions": "Every payment in and out of your business bank account. Search, filter, and tap any row for its details.",
+  "Net cash": "Money in minus money out.",
+  "Sales vs profit": "The light bar is sales, the dark bar is profit. Tap a month to see its numbers.",
+  "Sales vs profit, 2026": "The light bar is sales, the dark bar is profit, for every month so far. Tap a month to open it.",
+  "Money in vs money out, day by day": "Each pair of bars is one day. Tap a day to see its transactions.",
+  "Where every $100 goes": "For every $100 of sales, how much went to cards, Whatnot fees, other costs, and how much you kept.",
+  "Tax set-aside": "A rough amount to keep aside for 2026 income tax, about 25–30% of profit. Your CPA will confirm the real number.",
+  "Taken out vs earned": "How much of this year's profit you moved out of the business for personal costs (Zelle to yourself, rent, travel).",
+  "Where you buy cards": "The sellers you spent the most with on card stock. Tap to see the full list.",
+  "Latest transactions": "The most recent payments in your business bank account.",
+  // Profit & Loss
+  "Profit & Loss": "How the business did: what came in, what it cost, and what you kept. Pick a month, quarter or the year so far.",
+  "Taxes": "What to keep aside for tax, when payments are due, and where your 2026 tax return stands.",
+  "Reports & files": "A short report for every month, plus the documents we keep for you.",
+  "Settings": "Your details, sign-in and notification choices.",
+  "Statement": "Your profit and loss statement: money in at the top, costs below, and what you kept at the bottom.",
+  "Net profit by month": "Profit for each month. Highlighted months are the ones in your filter.",
+  "Where every $100 went": "For every $100 of sales in this period, where the money went.",
+  "What this means": "The key takeaways from these numbers, in plain words.",
+  "Total sales": "All Whatnot sales, tips and credits for the period, before fees.",
+  "Gross profit": "Sales after Whatnot fees and the cards you bought. What's left to cover other costs.",
+  "Whatnot fees": "Commission, payment processing, show boosts, shipping and other charges Whatnot took from your sales.",
+  "Cards bought": "What you paid for card stock: Whatnot, eBay, card shops and payments to sellers by Zelle or Venmo.",
+  // Taxes
+  "2026 estimated payments": "The IRS expects tax to be paid during the year in four parts. Tap a payment to mark it as paid.",
+  "Your 2026 return": "Where your 2026 tax return stands, step by step.",
+  "Forms to send": "Tax forms you must send to people you paid. Striker4410 needs a 1099-NEC because you paid them over $600.",
+  "Could an S-corp save you money?": "An S-corp is a way your LLC can be taxed. At higher profits it can lower self-employment tax. A CPA should run the numbers first.",
+  // Reports
+  "Highlights": "The main things that changed this month, in plain words.",
+  "Shared with SparkBeta": "The documents you have shared with us, and the files we prepared for you.",
+  // Upload
+  "Upload statements": "Drop your monthly statements here. Your dashboard updates itself within seconds.",
+  "Needs a category": "Payments we couldn't sort on our own. Pick the right category and every page updates.",
+  "Recent uploads": "Statements you have uploaded, newest first.",
+  // Settings
+  "Your profile": "Your name and contact details.",
+  "Security": "How you sign in and keep the dashboard private.",
+  "Notifications": "Which updates you'd like to get from us.",
+};
