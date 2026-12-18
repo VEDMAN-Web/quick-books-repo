@@ -1,0 +1,14 @@
+[
+ {
+  "match": "STARBUCKS",
+  "payee": "Starbucks",
+  "category": "Meals",
+  "money": "out"
+ },
+ {
+  "match": "Zelle payment to (.+?) Conf#",
+  "payee": "Zelle to $1",
+  "category": "Card purchases",
+  "money": "out"
+ }
+]

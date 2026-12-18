@@ -5,27 +5,28 @@ import { css } from "./css";
 import Sidebar from "./Sidebar";
 
 class Reports extends React.Component {
-  constructor(p) { super(p); this.state = { tab: 'reports', r: 7 }; }
+  constructor(p) { super(p); this.state = { tab: 'reports', r: p.books.months.length - 1 }; }
   renderVals() {
     const st = this.state;
-    const L = ['April','May','June','July','August','September','October','November'], SH = ['APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV'];
-    const S = [11649,8716,34550,57836,107063,109204,126867,102604], F = [2795,2004,6602,11710,18320,15765,17394,12531], C = [0,0,18188,27775,66230,74598,77560,56924], P = [8854,6712,9783,18332,21814,15471,26948,27350];
+    const BK = this.props.books, MO = BK.months, last = MO.length - 1;
+    const L = MO.map((m) => m.long), SH = MO.map((m) => m.short.toUpperCase());
+    const S = BK.S, F = BK.F, C = BK.C, P = BK.P;
     const kk = (n) => '$' + (n / 1000).toFixed(1) + 'k';
     const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
-    const reports = L.map((l, j) => { const on = j === st.r, latest = j === 7; return { name: l + ' 2026', short: SH[j], profit: kk(P[j]), sales: kk(S[j]), status: latest ? 'New' : 'Ready', sc: latest ? '#b83a68' : '#137a4b', sbg: latest ? '#ffe3ec' : 'rgba(31,170,107,.12)', on: on ? 'true' : 'false', border: on ? 'rgba(110,100,242,.6)' : 'rgba(255,255,255,.9)', bg: on ? 'rgba(255,255,255,.92)' : 'rgba(255,255,255,.55)', ic: on ? '#fff' : '#5248dd', ibg: on ? 'linear-gradient(160deg,#6e64f2,#4a40d2)' : 'rgba(110,100,242,.12)', pick: () => this.setState({ r: j }) }; }).reverse();
+    const reports = L.map((l, j) => { const on = j === st.r, latest = j === last; return { name: l + ' 2026', short: SH[j], profit: kk(P[j]), sales: kk(S[j]), status: latest ? 'New' : 'Ready', sc: latest ? '#b83a68' : '#137a4b', sbg: latest ? '#ffe3ec' : 'rgba(31,170,107,.12)', on: on ? 'true' : 'false', border: on ? 'rgba(110,100,242,.6)' : 'rgba(255,255,255,.9)', bg: on ? 'rgba(255,255,255,.92)' : 'rgba(255,255,255,.55)', ic: on ? '#fff' : '#5248dd', ibg: on ? 'linear-gradient(160deg,#6e64f2,#4a40d2)' : 'rgba(110,100,242,.12)', pick: () => this.setState({ r: j }) }; }).reverse();
     const i = st.r;
     const notes = [];
     if (i > 0) { const ds = (S[i] - S[i - 1]) / S[i - 1] * 100, dp = (P[i] - P[i - 1]) / P[i - 1] * 100; notes.push({ t: 'Sales were ' + usd(S[i]) + ', ' + (ds >= 0 ? 'up ' : 'down ') + Math.abs(ds).toFixed(0) + '% from ' + L[i - 1] + '.' }, { t: 'Net profit was ' + usd(P[i]) + ', ' + (dp >= 0 ? 'up ' : 'down ') + Math.abs(dp).toFixed(0) + '%. You kept $' + Math.round(P[i] / S[i] * 100) + ' of every $100 sold.' }); }
-    else notes.push({ t: 'Your first month in the books: ' + usd(S[i]) + ' in Whatnot sales.' }, { t: 'April card purchases were paid from a personal account and will be added later.' });
+    else notes.push({ t: 'Your first month in the books: ' + usd(S[i]) + ' in Whatnot sales.' }, { t: L[0] + ' card purchases were paid from a personal account and will be added later.' });
     notes.push({ t: 'Whatnot kept ' + (F[i] / S[i] * 100).toFixed(1) + '% of sales in fees and costs (' + usd(F[i]) + ').' });
-    const sent = new Date(2026, i + 4, 6).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const sent = new Date(+MO[i].key.slice(0, 4), +MO[i].key.slice(5, 7), 6).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     const pj = i > 0 ? i - 1 : null;
     const cmp = [['Sales', S], ['Net profit', P], ['Whatnot fees', F]].map(([label, arr]) => { const mx = Math.max(arr[i], pj == null ? 0 : arr[pj]); return { label, now: usd(arr[i]), prev: pj == null ? '—' : usd(arr[pj]), wNow: (arr[i] / mx * 100).toFixed(1) + '%', wPrev: pj == null ? '0%' : (arr[pj] / mx * 100).toFixed(1) + '%' }; });
-    const SHN = ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
-    const cur = { cmp, prevName: pj == null ? 'the month before (no data)' : L[pj], shortName: SHN[i], prevShort: pj == null ? '—' : SHN[pj], name: L[i] + ' 2026', sent: i === 7 ? 'Dec 18, 2026' : 'sent ' + sent, stats: [{ label: 'Sales', value: usd(S[i]), c: '#16143a' }, { label: 'Whatnot fees', value: usd(F[i]), c: '#16143a' }, { label: 'Cards bought', value: C[i] ? usd(C[i]) : '—', c: '#16143a' }, { label: 'Net profit', value: usd(P[i]), c: '#4a40d2' }], notes };
+    const SHN = MO.map((m) => m.short);
+    const cur = { cmp, prevName: pj == null ? 'the month before (no data)' : L[pj], shortName: SHN[i], prevShort: pj == null ? '—' : SHN[pj], name: L[i] + ' 2026', sent: 'sent ' + sent, stats: [{ label: 'Sales', value: usd(S[i]), c: '#16143a' }, { label: 'Whatnot fees', value: usd(F[i]), c: '#16143a' }, { label: 'Cards bought', value: C[i] ? usd(C[i]) : '—', c: '#16143a' }, { label: 'Net profit', value: usd(P[i]), c: '#4a40d2' }], notes };
     const tabs = [['reports', 'Monthly reports'], ['files', 'Documents']].map(([k, l]) => { const on = st.tab === k; return { label: l, pick: () => this.setState({ tab: k }), on: on ? 'true' : 'false', color: on ? '#fff' : '#54567a', bg: on ? 'linear-gradient(170deg,#6e64f2,#5248dd 55%,#4a40d2)' : 'transparent', shadow: on ? '0 6px 14px -8px rgba(74,64,210,.8)' : 'none' }; });
     const pdf = ['#b4233c', 'rgba(225,60,90,.1)'];
-    const files = [['Bank of America statements', '7 files · May–Nov 2026', 'PDF', pdf], ['Whatnot monthly statements', '8 files · Apr–Nov 2026', 'PDF', pdf], ['2025 tax return', '1 file · Form 1040 with Schedule C', 'PDF', pdf], ['QuickBooks access', 'Accountant user · connected Dec 18', 'QB', ['#137a4b', 'rgba(31,170,107,.12)']], ['Transactions export', '1,119 rows · categorized', 'CSV', ['#4a40d2', 'rgba(110,100,242,.12)']]].map(([name, sub, ext, c]) => ({ name, sub, ext, ic: c[0], ibg: c[1] }));
+    const files = [['Bank of America statements', '7 files · May–Nov 2026', 'PDF', pdf], ['Whatnot monthly statements', MO.length + ' files · ' + SHN[0] + '–' + SHN[last] + ' 2026', 'PDF', pdf], ['2025 tax return', '1 file · Form 1040 with Schedule C', 'PDF', pdf], ['QuickBooks access', 'Accountant user · connected Dec 18', 'QB', ['#137a4b', 'rgba(31,170,107,.12)']], ['Transactions export', BK.txCount.toLocaleString('en-US') + ' rows · ' + (BK.needsReview ? BK.needsReview + ' need review' : 'all categorized'), 'CSV', ['#4a40d2', 'rgba(110,100,242,.12)']]].map(([name, sub, ext, c]) => ({ name, sub, ext, ic: c[0], ibg: c[1] }));
     return { tabs, reports, cur, files, showReports: st.tab === 'reports', showFiles: st.tab === 'files' };
   }
 

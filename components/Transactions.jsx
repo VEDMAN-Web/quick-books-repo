@@ -45,7 +45,7 @@ class Transactions extends React.Component {
     list = list.slice().sort(sorters[st.sort]);
     const inn = list.filter((t) => t.amount > 0).reduce((s, t) => s + t.amount, 0), out = list.filter((t) => t.amount < 0).reduce((s, t) => s + t.amount, 0);
     const pages = Math.max(1, Math.ceil(list.length / per)), pg = Math.min(st.pg, pages - 1);
-    const chip = { 'Whatnot payout': ['#137a4b', 'rgba(31,170,107,.12)'], 'Card purchases': ['#4a40d2', 'rgba(110,100,242,.12)'], 'Personal / owner draw': ['#a23a12', 'rgba(255,159,107,.2)'], 'Contract labor (shipping)': ['#8a2a5c', 'rgba(240,114,155,.14)'], 'Meals': ['#7a5a00', 'rgba(255,205,90,.22)'] };
+    const chip = { 'Whatnot payout': ['#137a4b', 'rgba(31,170,107,.12)'], 'Card purchases': ['#4a40d2', 'rgba(110,100,242,.12)'], 'Personal / owner draw': ['#a23a12', 'rgba(255,159,107,.2)'], 'Contract labor (shipping)': ['#8a2a5c', 'rgba(240,114,155,.14)'], 'Meals': ['#7a5a00', 'rgba(255,205,90,.22)'], 'Needs review': ['#b4233c', 'rgba(225,60,90,.12)'] };
     const page = list.slice(pg * per, pg * per + per).map((t, j) => { const c = chip[t.category] || ['#54567a', 'rgba(22,20,58,.06)']; return { delay: (j * 22) + 'ms', payee: t.payee, category: t.category, chipC: c[0], chipBg: c[1], dateShort: new Date(t.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), amt: (t.amount > 0 ? '+' : '') + usd(t.amount), color: t.amount > 0 ? '#137a4b' : '#16143a', rowBg: st.sel === t.id ? 'rgba(82,72,221,.08)' : 'transparent', open: () => this.setState({ sel: t.id }) }; });
     const s = st.tx.find((t) => t.id === st.sel);
     const notPnl = ['Whatnot payout', 'Personal / owner draw', 'Owner contribution'];
