@@ -47,3 +47,7 @@ npm run test:e2e
 ```
 
 Builds the app and runs every check in `e2e/` (sign-in, all pages on desktop and phone, pop-ups, (i) help, tour, statement upload, undo) against the made-up books in `e2e/fixtures`. Real data in `data/` is never touched. Report: `e2e/.report/index.html`.
+
+## Deploy
+
+On the server, in `/opt/mirandy-rose/app`: `bash scripts/deploy.sh`. It builds in a side folder, so the live site stays up during the build.

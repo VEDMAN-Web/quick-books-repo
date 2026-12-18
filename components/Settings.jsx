@@ -1,33 +1,110 @@
 "use client";
-// Built from the Mirandy Rose Insights design.
-import React from "react";
-import { css } from "./css";
-import Info from "./Info";
+import { useEffect, useState } from "react";
 import Sidebar from "./Sidebar";
+import Info from "./Info";
 
-class Settings extends React.Component {
-  constructor(p) { super(p); this.state = { tab: 'profile', tg: { twofa: true, alerts: true, monthly: true, tax: true, big: false, weekly: false }, saved: false }; }
-  renderVals() {
-    const st = this.state;
-    const T = [['profile', 'Profile'], ['security', 'Security'], ['notify', 'Notifications']];
-    const tabs = T.map(([k, l]) => { const on = st.tab === k; return { label: l, pick: () => this.setState({ tab: k }), on: on ? 'true' : 'false', fw: on ? 700 : 500, color: on ? '#4a40d2' : '#54567a', bg: on ? 'rgba(110,100,242,.12)' : 'transparent' }; });
-    const is = {}; T.forEach(([k]) => { is[k] = st.tab === k; });
-    const sw = (key, name, sub) => { const on = st.tg[key]; return { name, sub, on: on ? 'true' : 'false', track: on ? 'linear-gradient(170deg,#6e64f2,#4a40d2)' : 'rgba(22,20,58,.18)', x: on ? 'translateX(22px)' : 'translateX(0)', flip: () => this.setState({ tg: Object.assign({}, st.tg, { [key]: !on }), saved: false }) }; };
-    return { tabs, is,
-      secToggles: [sw('twofa', 'Two-step sign-in', 'A code by text when you sign in on a new device'), sw('alerts', 'Sign-in alerts', 'Email me when someone signs in')],
-      notifs: [sw('monthly', 'Monthly report is ready', 'Email and WhatsApp'), sw('tax', 'Tax deadlines', '7 days and 1 day before each payment'), sw('big', 'Large transactions', 'Any payment over $5,000')],
-      save: () => this.setState({ saved: true }), saveText: st.saved ? 'All changes saved.' : 'Your profile, password and alerts.' };
-  }
+const TABS = [["profile", "Profile"], ["security", "Password"]];
 
-  render() {
-    const v = this.renderVals();
-    return (
-      <>
-        <style>{"\nbody{margin:0;background:#f8f7ff}\na{color:#5248dd}a:hover{color:#3b32b8}\n@keyframes up{from{opacity:0;transform:translateY(14px)}}\n@keyframes fade{from{opacity:0;transform:translateY(8px)}}\n.rise{animation:up .7s cubic-bezier(.2,.75,.2,1) both}.d1{animation-delay:.05s}.d2{animation-delay:.12s}\n.swap{animation:fade .4s cubic-bezier(.2,.75,.2,1) both}\n.fld{transition:border-color .25s,box-shadow .25s}.fld:focus{outline:0;border-color:#6e64f2;box-shadow:0 0 0 4px rgba(110,100,242,.15)}\n.tab{transition:all .2s}.tab:hover{color:#16143a;background:rgba(82,72,221,.06)}\n.knob{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.track{transition:background .25s}\n.sb{flex:1 1 232px;max-width:248px;min-width:220px;align-self:flex-start;animation:up .6s cubic-bezier(.2,.75,.2,1) both}\n@media (max-width:760px){.sb{max-width:none}}\n@media (prefers-reduced-motion:reduce){.rise,.swap,.sb{animation:none}.knob,.track{transition:none}}\n.j,p,[style*=\"line-height:1.5\"]{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}\n"}</style>
-        <div style={css("min-height:100vh;font-family:'Schibsted Grotesk',Arial,sans-serif;color:#16143a;background:radial-gradient(900px 520px at 8% -6%,#ece8ff 0%,transparent 60%),radial-gradient(800px 520px at 100% 0%,#ffe9f1 0%,transparent 58%),#f8f7ff;display:flex;flex-wrap:wrap;gap:24px;padding:24px;box-sizing:border-box")}><div className={"sb"}><Sidebar active={"set"} /></div><main style={css("flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:18px")}><header className={"rise d1"} style={css("display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px")}><div style={css("display:flex;flex-direction:column;gap:6px")}><span style={css("font-size:13px;font-weight:600;color:#5248dd;letter-spacing:.06em;text-transform:uppercase")}>{"Account"}</span><h1 style={css("margin:0;font-size:34px;font-weight:700;letter-spacing:-.02em")}>{"Settings"}<Info k={"Settings"} size={18} /></h1><span style={css("font-size:15px;color:#54567a;line-height:1.5")}>{v.saveText}</span></div><button onClick={v.save} style={css("height:44px;padding:0 20px;border-radius:12px;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px;color:#fff;background:linear-gradient(170deg,#6e64f2,#5248dd 55%,#4a40d2);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 22px -12px rgba(74,64,210,.8)")}>{"Save changes"}</button></header><section style={css("display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start")}><nav className={"rise d2"} aria-label={"Settings sections"} style={css("flex:1 1 200px;max-width:240px;min-width:180px;display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:18px;background:rgba(255,255,255,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9)")}>{(v.tabs || []).map((t, index) => <React.Fragment key={index}><button className={"tab"} onClick={t.pick} aria-pressed={t.on} style={css(`text-align:left;border:0;cursor:pointer;font:inherit;font-size:14px;padding:11px 12px;border-radius:11px;font-weight:${t.fw};color:${t.color};background:${t.bg}`)}>{t.label}</button></React.Fragment>)}</nav><div className={"swap"} style={css("flex:3 1 460px;min-width:0;border-radius:20px;padding:24px;background:rgba(255,255,255,.75);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 30px -20px rgba(74,64,210,.4);display:flex;flex-direction:column;gap:20px")}>{v.is.profile ? <><div style={css("display:flex;flex-direction:column;gap:18px")}><h2 style={css("margin:0;font-size:20px;font-weight:700")}>{"Your profile"}<Info k={"Your profile"} /></h2><div style={css("display:flex;align-items:center;gap:16px")}><span style={css("width:64px;height:64px;border-radius:18px;background:linear-gradient(160deg,#e0607f,#b83a68);color:#fff;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center")}>{"AS"}</span></div><div style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px")}><label style={css("display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600")}>{"Full name"}<input className={"fld"} defaultValue={"Andrew Shelton"} style={css("font:inherit;font-weight:400;font-size:15px;height:46px;padding:0 14px;border-radius:12px;border:1px solid rgba(22,20,58,.14);background:#fff;color:#16143a")} /></label><label style={css("display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600")}>{"Email"}<input className={"fld"} type={"email"} placeholder={"andrew@example.com"} style={css("font:inherit;font-weight:400;font-size:15px;height:46px;padding:0 14px;border-radius:12px;border:1px solid rgba(22,20,58,.14);background:#fff;color:#16143a")} /></label><label style={css("display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600")}>{"Phone"}<input className={"fld"} type={"tel"} placeholder={"+1 (___) ___-____"} style={css("font:inherit;font-weight:400;font-size:15px;height:46px;padding:0 14px;border-radius:12px;border:1px solid rgba(22,20,58,.14);background:#fff;color:#16143a")} /></label><label style={css("display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600")}>{"Time zone"}<select className={"fld"} style={css("font:inherit;font-weight:400;font-size:15px;height:46px;padding:0 12px;border-radius:12px;border:1px solid rgba(22,20,58,.14);background:#fff;color:#16143a")}><option>{"Pacific Time (Temecula, CA)"}</option><option>{"Mountain Time"}</option><option>{"Central Time"}</option><option>{"Eastern Time"}</option></select></label></div></div></> : null}{v.is.security ? <><div style={css("display:flex;flex-direction:column;gap:16px")}><h2 style={css("margin:0;font-size:20px;font-weight:700")}>{"Security"}<Info k={"Security"} /></h2><div style={css("display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-radius:14px;background:rgba(22,20,58,.03)")}><span style={css("display:flex;flex-direction:column;gap:2px")}><span style={css("font-size:15px;font-weight:700")}>{"Password"}</span><span style={css("font-size:13px;color:#54567a")}>{"Last changed when your account was created"}</span></span><button style={css("height:40px;padding:0 14px;border-radius:11px;border:1px solid rgba(22,20,58,.12);background:#fff;cursor:pointer;font:inherit;font-size:14px;font-weight:600;color:#16143a")}>{"Change password"}</button></div>{(v.secToggles || []).map((s, index) => <React.Fragment key={index}><div style={css("display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-radius:14px;background:rgba(22,20,58,.03)")}><span style={css("display:flex;flex-direction:column;gap:2px")}><span style={css("font-size:15px;font-weight:700")}>{s.name}</span><span style={css("font-size:13px;color:#54567a")}>{s.sub}</span></span><button role={"switch"} aria-checked={s.on} aria-label={s.name} onClick={s.flip} className={"track"} style={css(`width:52px;height:30px;border-radius:99px;border:0;cursor:pointer;padding:3px;flex:none;background:${s.track}`)}><span className={"knob"} style={css(`display:block;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(22,20,58,.25);transform:${s.x}`)}></span></button></div></React.Fragment>)}</div></> : null}{v.is.notify ? <><div style={css("display:flex;flex-direction:column;gap:12px")}><h2 style={css("margin:0 0 4px;font-size:20px;font-weight:700")}>{"Notifications"}<Info k={"Notifications"} /></h2>{(v.notifs || []).map((s, index) => <React.Fragment key={index}><div style={css("display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-radius:14px;background:rgba(22,20,58,.03)")}><span style={css("display:flex;flex-direction:column;gap:2px")}><span style={css("font-size:15px;font-weight:700")}>{s.name}</span><span style={css("font-size:13px;color:#54567a")}>{s.sub}</span></span><button role={"switch"} aria-checked={s.on} aria-label={s.name} onClick={s.flip} className={"track"} style={css(`width:52px;height:30px;border-radius:99px;border:0;cursor:pointer;padding:3px;flex:none;background:${s.track}`)}><span className={"knob"} style={css(`display:block;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(22,20,58,.25);transform:${s.x}`)}></span></button></div></React.Fragment>)}</div></> : null}</div></section></main></div>
-      </>
-    );
-  }
+export default function Settings() {
+  const [tab, setTab] = useState("profile");
+  const [p, setP] = useState(null);
+  const [zones, setZones] = useState([]);
+  const [signIn, setSignIn] = useState("");
+  const [msg, setMsg] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [pw, setPw] = useState({ current: "", next: "", again: "" });
+
+  useEffect(() => {
+    fetch("/api/settings").then((r) => r.json()).then((j) => { setP(j.profile); setZones(j.timeZones || []); setSignIn(j.signInEmail || ""); })
+      .catch(() => setMsg({ ok: false, text: "Could not load your settings. Please refresh the page." }));
+  }, []);
+
+  const saveProfile = async (e) => {
+    e.preventDefault(); setBusy(true); setMsg(null);
+    const r = await fetch("/api/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) }).then((x) => x.json()).catch(() => null);
+    setBusy(false);
+    if (r && r.ok) { setP(r.profile); setMsg({ ok: true, text: "Your profile is saved." }); } else setMsg({ ok: false, text: (r && r.message) || "Could not save. Please try again." });
+  };
+
+  const changePw = async (e) => {
+    e.preventDefault(); setMsg(null);
+    if (pw.next !== pw.again) { setMsg({ ok: false, text: "The two new passwords don't match." }); return; }
+    setBusy(true);
+    const r = await fetch("/api/password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ current: pw.current, next: pw.next }) }).then((x) => x.json()).catch(() => null);
+    setBusy(false);
+    setMsg({ ok: !!(r && r.ok), text: (r && r.message) || "Could not change the password. Please try again." });
+    if (r && r.ok) setPw({ current: "", next: "", again: "" });
+  };
+
+  const initials = (p?.name || "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "?";
+
+  return (
+    <div className="mri-page st" style={{ minHeight: "100vh", fontFamily: "'Schibsted Grotesk',Arial,sans-serif", color: "#16143a", background: "radial-gradient(900px 520px at 8% -6%,#ece8ff 0%,transparent 60%),radial-gradient(800px 520px at 100% 0%,#ffe9f1 0%,transparent 58%),#f8f7ff", display: "flex", flexWrap: "wrap", gap: 24, padding: 24, boxSizing: "border-box" }}>
+      <style>{CSS}</style>
+      <div className="sb"><Sidebar active="set" /></div>
+      <main style={{ flex: "999 1 600px", minWidth: 0, display: "flex", flexDirection: "column", gap: 18 }}>
+        <header>
+          <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: ".06em", color: "#5248dd", textTransform: "uppercase" }}>Account</div>
+          <h1 className="st-h1" style={{ margin: "4px 0 0", fontSize: 34, fontWeight: 700, letterSpacing: "-.02em" }}>Settings<Info k="Settings" size={18} /></h1>
+          <div style={{ fontSize: 15, color: "#54567a", marginTop: 4 }}>Your details and your password.</div>
+        </header>
+
+        <div className="st-wrap">
+          <nav className="glass st-card st-tabs" aria-label="Settings sections">
+            {TABS.map(([k, l]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => { setTab(k); setMsg(null); }}>{l}</button>)}
+          </nav>
+
+          <section className="glass st-card" style={{ flex: 1, minWidth: 0 }}>
+            {msg && <div role="status" className="st-msg" style={{ background: msg.ok ? "rgba(19,122,75,.1)" : "rgba(225,60,90,.1)", color: msg.ok ? "#137a4b" : "#b4233c" }}>{msg.text}</div>}
+
+            {tab === "profile" && (!p ? <div style={{ color: "#54567a" }}>Loading…</div> : (
+              <form onSubmit={saveProfile}>
+                <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 18 }}>
+                  <div aria-hidden="true" style={{ width: 52, height: 52, borderRadius: 16, background: "linear-gradient(160deg,#e0577a,#b8335a)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 18 }}>{initials}</div>
+                  <div><h2 style={{ margin: 0, fontSize: 18 }}>Your profile<Info k="Your profile" /></h2><div style={{ fontSize: 13, color: "#54567a" }}>Used on your reports and for reminders from SparkBeta Tech.</div></div>
+                </div>
+                <div className="st-grid">
+                  <label>Full name<input className="fld" value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} required maxLength={80} autoComplete="name" /></label>
+                  <label>Contact email<input className="fld" type="email" value={p.email} onChange={(e) => setP({ ...p, email: e.target.value })} placeholder="you@example.com" maxLength={120} autoComplete="email" /></label>
+                  <label>Phone<input className="fld" type="tel" value={p.phone} onChange={(e) => setP({ ...p, phone: e.target.value })} placeholder="+1 (951) 555-0100" maxLength={30} autoComplete="tel" /></label>
+                  <label>Time zone<select className="fld" value={p.timeZone} onChange={(e) => setP({ ...p, timeZone: e.target.value })}>{zones.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
+                </div>
+                <button type="submit" className="st-btn" disabled={busy}>{busy ? "Saving…" : "Save changes"}</button>
+              </form>
+            ))}
+
+            {tab === "security" && (
+              <form onSubmit={changePw}>
+                <h2 style={{ margin: "0 0 4px", fontSize: 18 }}>Change your password<Info k="Change your password" /></h2>
+                <div style={{ fontSize: 13, color: "#54567a", marginBottom: 16 }}>You sign in with <b style={{ color: "#16143a" }}>{signIn || "your email"}</b>. Pick a new password with at least 10 characters.</div>
+                <div className="st-grid">
+                  <label style={{ gridColumn: "1 / -1" }}>Current password<input className="fld" type="password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} required autoComplete="current-password" /></label>
+                  <label>New password<input className="fld" type="password" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} required minLength={10} autoComplete="new-password" /></label>
+                  <label>New password again<input className="fld" type="password" value={pw.again} onChange={(e) => setPw({ ...pw, again: e.target.value })} required minLength={10} autoComplete="new-password" /></label>
+                </div>
+                <button type="submit" className="st-btn" disabled={busy}>{busy ? "Changing…" : "Change password"}</button>
+              </form>
+            )}
+          </section>
+        </div>
+      </main>
+    </div>
+  );
 }
 
-export default Settings;
+const CSS = `
+.sb{flex:1 1 232px;max-width:248px;min-width:220px;align-self:flex-start}
+.st-card{padding:20px 22px;border-radius:20px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px -20px rgba(74,64,210,.4);box-sizing:border-box}
+.st-wrap{display:flex;gap:18px;align-items:flex-start}
+.st-tabs{display:flex;flex-direction:column;gap:4px;padding:10px;min-width:180px}
+.st-tabs button{font:inherit;font-size:14px;text-align:left;border:0;background:none;color:#54567a;font-weight:500;padding:10px 12px;border-radius:12px;cursor:pointer}
+.st-tabs button[aria-pressed="true"]{background:rgba(110,100,242,.12);color:#4a40d2;font-weight:700}
+.st-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.st-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#3c3e63;min-width:0}
+.fld{font:inherit;font-size:14px;font-weight:400;padding:11px 12px;border-radius:12px;border:1px solid rgba(22,20,58,.14);background:#fff;color:#16143a;box-sizing:border-box;width:100%;transition:border-color .2s,box-shadow .2s}
+.fld:focus{outline:0;border-color:#6e64f2;box-shadow:0 0 0 4px rgba(110,100,242,.15)}
+.st-btn{margin-top:18px;font:inherit;font-size:14px;font-weight:700;color:#fff;border:0;border-radius:12px;padding:11px 18px;cursor:pointer;background:linear-gradient(170deg,#6e64f2,#5248dd 55%,#4a40d2);box-shadow:0 10px 20px -12px rgba(74,64,210,.9)}
+.st-btn:disabled{opacity:.6;cursor:wait}
+.st-msg{padding:10px 14px;border-radius:12px;font-size:14px;font-weight:600;margin-bottom:16px}
+@media (max-width:760px){.sb{max-width:none}.mri-page{padding:14px!important;gap:16px!important}.st-h1{font-size:28px!important}.st-wrap{flex-direction:column;align-items:stretch}.st-tabs{flex-direction:row;min-width:0}.st-grid{grid-template-columns:1fr}}
+`;

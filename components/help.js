@@ -1,5 +1,7 @@
 // Plain-English help shown by the (i) buttons. Keyed by the title or label they sit next to.
 export const HELP = {
+  "Your profile": "Your name and how to reach you. We use these on your reports and for reminders about tax dates.",
+  "Change your password": "Type your current password once and the new one twice. The new password works from your next sign-in.",
   // Spending analyzer
   "Spending analyzer": "Shows where the money went: how much was spent on cards, food, shipping, car, personal and more. Pick a month or see all months together.",
   "Total spent": "Every payment out of the business bank account in this period. Money you added yourself is not counted.",
@@ -33,7 +35,7 @@ export const HELP = {
   "Profit & Loss": "How the business did: what came in, what it cost, and what you kept. Pick a month, quarter or the year so far.",
   "Taxes": "What to keep aside for tax, when payments are due, and where your 2026 tax return stands.",
   "Reports & files": "A short report for every month, plus the documents we keep for you.",
-  "Settings": "Your details, sign-in and notification choices.",
+  "Settings": "Your contact details and your password.",
   "Statement": "Your profit and loss statement: money in at the top, costs below, and what you kept at the bottom.",
   "Net profit by month": "Profit for each month. Highlighted months are the ones in your filter.",
   "Where every $100 went": "For every $100 of sales in this period, where the money went.",

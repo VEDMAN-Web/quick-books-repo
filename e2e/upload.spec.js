@@ -52,7 +52,7 @@ test("uploading the same bank statement again adds no duplicates", async ({ page
 });
 
 test("a row that needs a category can be sorted from the Upload page", async ({ page, request }) => {
-  const pick = page.getByLabel("Category for BRAND NEW VENDOR 42");
+  const pick = page.getByLabel("Category for Brand New Vendor 42");
   await expect(pick).toBeVisible();
   await pick.selectOption("Software");
   await expect(pick).toHaveCount(0);
@@ -62,7 +62,7 @@ test("a row that needs a category can be sorted from the Upload page", async ({ 
 test("Undo puts back the last change", async ({ page, request }) => {
   await page.getByRole("button", { name: "Undo last change" }).click();
   await expect.poll(async () => (await books(request)).needsReview).toBe(2);
-  await expect(page.getByLabel("Category for BRAND NEW VENDOR 42")).toBeVisible();
+  await expect(page.getByLabel("Category for Brand New Vendor 42")).toBeVisible();
 });
 
 test("recent uploads are listed", async ({ page }) => {

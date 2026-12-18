@@ -48,9 +48,9 @@ test("picking a month changes the totals", async ({ page }) => {
 });
 
 test("an Other payment can be given a category, and everything updates", async ({ page, request }) => {
-  await page.getByLabel("Category for MYSTERY VENDOR 999").selectOption("Software");
+  await page.getByLabel("Category for Mystery Vendor 999").selectOption("Software");
   await expect(tile(page, "Not sorted yet")).toContainText("Everything has a category");
   await expect(page.getByText("Nothing to sort right now.")).toBeVisible();
-  await expect(page.getByLabel("Category for MYSTERY VENDOR 999")).toHaveCount(0);
+  await expect(page.getByLabel("Category for Mystery Vendor 999")).toHaveCount(0);
   expect((await (await request.get("/api/books")).json()).needsReview).toBe(0);
 });
