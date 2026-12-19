@@ -34,8 +34,8 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${PORT}`, reducedMotion: "reduce", trace: "retain-on-failure", screenshot: "only-on-failure" },
   projects: [
     { name: "setup", testMatch: /auth\.setup\.js/ },
-    { name: "desktop", testMatch: /\.spec\.js/, dependencies: ["setup"], use: { viewport: { width: 1440, height: 900 }, storageState: "e2e/.auth/state.json" } },
-    { name: "phone", testMatch: /pages\.spec\.js/, dependencies: ["setup"], use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, storageState: "e2e/.auth/state.json" } },
+    { name: "desktop", testMatch: /\.spec\.js/, testIgnore: /mobile\.spec\.js/, dependencies: ["setup"], use: { viewport: { width: 1440, height: 900 }, storageState: "e2e/.auth/state.json" } },
+    { name: "phone", testMatch: /(pages|mobile)\.spec\.js/, dependencies: ["setup"], use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, storageState: "e2e/.auth/state.json" } },
   ],
   webServer: {
     command: `npx next start -p ${PORT}`,

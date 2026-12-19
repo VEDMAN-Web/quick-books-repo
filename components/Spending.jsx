@@ -137,7 +137,7 @@ export default function Spending() {
             ].map((c) => (
               <div key={c.k} className="glass sp-card" style={{ padding: "16px 18px" }}>
                 <div style={{ fontSize: 13, color: "#54567a", fontWeight: 600 }}>{c.k}<Info k={c.k} size={15} /></div>
-                <div style={{ fontSize: 24, fontWeight: 700, marginTop: 6, color: c.warn ? "#b4233c" : "#16143a", overflowWrap: "anywhere", lineHeight: 1.15 }}>{c.v}</div>
+                <div className="sp-v" style={{ fontSize: 24, fontWeight: 700, marginTop: 6, color: c.warn ? "#b4233c" : "#16143a", overflowWrap: "anywhere", lineHeight: 1.15 }}>{c.v}</div>
                 <div style={{ fontSize: 13, color: "#54567a", marginTop: 4 }}>{c.sub}{c.href && <> · <a href={c.href}>sort them</a></>}</div>
               </div>
             ))}
@@ -292,5 +292,5 @@ const CSS = `
 @media (max-width:1100px){.sp-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-two{grid-template-columns:1fr}}
 @media (max-width:760px){.sb{max-width:none}.mri-page{padding:14px!important;gap:16px!important}.sp-h1{font-size:28px!important}.sp-ring{flex-direction:column}.sp-bars{min-height:200px;gap:3px}.sp-val{font-size:9px}}
 @media (max-width:620px){.sp-note{text-align:left}.sp-fix{grid-template-columns:52px minmax(0,1fr) auto}.sp-fix select{grid-column:1/-1}}
-@media (max-width:420px){.sp-tiles{grid-template-columns:1fr}}
+@media (max-width:760px){.sp-tiles{gap:10px}.sp-tiles .sp-card{padding:13px 14px!important}.sp-v{font-size:19px!important}}
 `;
