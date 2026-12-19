@@ -14,6 +14,9 @@ test("phones get a top bar with a menu button that opens and closes the menu", a
   await burger.click();
   const menu = page.getByRole("dialog", { name: "Menu" });
   await expect(menu).toBeVisible();
+  // The menu slides in from the same side as the menu button (right).
+  const box = await menu.boundingBox();
+  expect(Math.round(box.x + box.width)).toBe(390);
   // The menu sits on top of the page, not under it.
   const onTop = await page.evaluate(() => { const r = document.querySelector(".mn-drawer a[href='/taxes']").getBoundingClientRect(); const el = document.elementFromPoint(r.left + 20, r.top + r.height / 2); return !!el.closest(".mn-drawer"); });
   expect(onTop).toBe(true);
