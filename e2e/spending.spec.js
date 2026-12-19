@@ -13,7 +13,7 @@ test("shows total spending, the biggest category and what isn't sorted", async (
   await expect(tile(page, "Not sorted yet")).toContainText("$42");
   await expect(tile(page, "Not sorted yet")).toContainText("1 payment in Other");
   await expect(page.getByText("Some payments can't be sorted automatically.")).toBeVisible();
-  await expect(page.locator(".sbgrp")).toHaveText(["Money", "Taxes & reports", "Manage"]);
+  await expect(page.locator(".sbx .sbgrp")).toHaveText(["Money", "Taxes & reports", "Manage"]);
 });
 
 test("the ring chart and legend open a category's places and biggest payments", async ({ page }) => {

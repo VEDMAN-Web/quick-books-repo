@@ -31,3 +31,22 @@ main section { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   main section, .glass, .card { box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; break-inside: avoid; }
   * { animation: none !important; transition: none !important; }
 }
+
+/* Phones */
+@media (max-width: 760px) {
+  /* Justified text with hyphens reads badly on a narrow screen. The (i) help keeps its own justified style. */
+  p, .j { text-align: left !important; hyphens: manual !important; -webkit-hyphens: manual !important; }
+  /* Tables: drop empty comparison columns. */
+  .t th:empty, .t td:empty { display: none; }
+  /* Monthly reports: swipe through the months instead of a long list. */
+  .rp-list { flex-direction: row !important; flex: 1 1 100% !important; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+  .rp-list > * { flex: none !important; width: 280px; scroll-snap-align: start; }
+  .pl-kinds { display: grid !important; grid-template-columns: 1fr 1fr; width: 100%; }
+  .pl-kinds > * { text-align: center; }
+  .tx-range { font-size: 34px !important; }
+  /* Upload: name and amount on one line, the category picker under them. */
+  .up-row { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px !important; }
+  .up-row > span:first-child { grid-column: 1 / -1; width: auto !important; }
+  .up-row > span:nth-child(3) { width: auto !important; }
+  .up-row > select, .up-row > span:nth-child(4) { grid-column: 1 / -1; width: 100%; }
+}

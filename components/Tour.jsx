@@ -7,13 +7,15 @@ const KEY = "mri_tour_v2";
 // once per browser session. After it, it shows only the first time, as before.
 const ALWAYS_UNTIL = Date.parse("2026-12-19T18:46:00Z");
 const SESSION_KEY = "mri_tour_session";
+// The first of these that is on screen (on phones the menu sits behind the ☰ button).
+const visible = (sel) => Array.from(document.querySelectorAll(sel)).find((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.right > 0; });
 const viewBy = () => Array.from(document.querySelectorAll("section")).find((s) => s.textContent.trim().startsWith("View by"));
 const STEPS = [
   { find: () => document.querySelector("h1 .mri-info"), title: "Welcome to your dashboard", text: "This is your business at a glance. Whenever you see an (i), tap it for a plain-English explanation." },
   { find: () => document.querySelector('[aria-label="Key numbers"]'), title: "Your key numbers", text: "Sales, profit, how much you keep from every $100, and cash in the bank. Tap any card to see it month by month." },
   { find: viewBy, title: "Pick the time period", text: "Switch between the whole year, one month or day by day, and use the arrows to move between months." },
-  { find: () => document.querySelector('nav[aria-label="Main"]'), title: "Everything else lives here", text: "Profit & Loss, every transaction, your taxes and monthly reports. Each page has its own (i) help." },
-  { find: () => document.querySelector('a[href="/upload"]'), title: "Each month: drop your statements", text: "Download your Bank of America and Whatnot statements, then drag them into Upload statements. Everything updates on its own." },
+  { find: () => visible('nav[aria-label="Main"], .mn-burger'), title: "Everything else lives here", text: "Profit & Loss, every transaction, your taxes and monthly reports. Each page has its own (i) help. On a phone, tap ☰ to open the menu." },
+  { find: () => visible('.sbx a[href="/upload"], .mn-burger'), title: "Each month: drop your statements", text: "Download your Bank of America and Whatnot statements, then drag them into Upload statements. Everything updates on its own. On a phone, it's in the ☰ menu." },
 ];
 
 export function startTour() { try { localStorage.removeItem(KEY); } catch {} window.dispatchEvent(new Event("mri-tour")); }

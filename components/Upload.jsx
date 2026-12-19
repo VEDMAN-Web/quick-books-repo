@@ -108,7 +108,7 @@ export default function Upload() {
             <h2 style={{ margin: 0, fontSize: 18 }}>Needs a category<Info k="Needs a category" /> <span style={{ fontSize: 13, fontWeight: 600, color: "#b4233c", background: "rgba(225,60,90,.1)", borderRadius: 99, padding: "3px 9px", marginLeft: 6 }}>{review.filter((t) => !t.done).length}</span></h2>
             <div style={{ display: "flex", flexDirection: "column", marginTop: 10 }}>
               {review.map((t) => (
-                <div key={t.id} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10, padding: "12px 4px", borderBottom: "1px solid rgba(22,20,58,.06)", opacity: t.done ? 0.55 : 1, transition: "opacity .3s" }}>
+                <div key={t.id} className="up-row" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10, padding: "12px 4px", borderBottom: "1px solid rgba(22,20,58,.06)", opacity: t.done ? 0.55 : 1, transition: "opacity .3s" }}>
                   <span style={{ width: 92, flex: "none", fontSize: 13, color: "#54567a" }}>{new Date(t.date + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
                   <span style={{ flex: "1 1 220px", minWidth: 0, fontSize: 14, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={t.description}>{cleanName(t.description)}</span>
                   <span style={{ width: 96, textAlign: "right", fontWeight: 700, color: t.amount > 0 ? "#137a4b" : "#16143a" }}>{usd(t.amount)}</span>
