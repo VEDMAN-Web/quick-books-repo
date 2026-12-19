@@ -123,7 +123,7 @@ body{margin:0}
   .mn-burger span{display:block;width:18px;height:2px;border-radius:2px;background:#16143a}
   .mn-shade{display:block;position:fixed;inset:0;z-index:60;background:rgba(22,20,58,.38);opacity:0;pointer-events:none;transition:opacity .2s}
   .mn-shade.on{opacity:1;pointer-events:auto}
-  .mn-drawer{display:flex;flex-direction:column;gap:14px;position:fixed;top:0;bottom:0;left:0;z-index:70;width:min(300px,84vw);box-sizing:border-box;padding:16px 14px;overflow-y:auto;font-family:'Schibsted Grotesk',Arial,sans-serif;color:#16143a;background:#fbfaff;box-shadow:20px 0 40px -20px rgba(22,20,58,.4);transform:translateX(-105%);transition:transform .22s ease-out}
+  .mn-drawer{display:flex;flex-direction:column;gap:14px;position:fixed;top:0;bottom:0;right:0;z-index:70;width:min(300px,84vw);box-sizing:border-box;padding:16px 14px;overflow-y:auto;font-family:'Schibsted Grotesk',Arial,sans-serif;color:#16143a;background:#fbfaff;box-shadow:-20px 0 40px -20px rgba(22,20,58,.4);transform:translateX(105%);transition:transform .22s ease-out}
   .mn-drawer.on{transform:none}
   .mn-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .mn-close{width:40px;height:40px;border:0;border-radius:12px;background:rgba(22,20,58,.06);font-size:16px;color:#16143a;cursor:pointer}
